@@ -8,34 +8,9 @@
 
     <FollowWaypointsNav2
       file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
-      points="1 2 3 4"/>
+      points="2 4"/>
 
-    <AngleState angle="180"/>
-
-    <Parallel success_count="1">
-
-      <MoveForward speed="1.0"
-                   accel="0.5"/>
-
-      <SlopeUp/>
-
-    </Parallel>
-
-    <Parallel success_count="1">
-
-      <MoveBack speed="1.0"
-                accel="0.5"/>
-
-      <SlopeDown/>
-
-    </Parallel>
-
-    <FollowWaypointsNav2
-      file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
-      points="6 1 2 3 4"
-      initial_pose_world="4.0 -6.3 180"/>
-
-    <AngleState angle="180"/>
+    <AngleState angle="270"/>
 
     <Parallel success_count="1">
 
@@ -57,10 +32,59 @@
 
     <FollowWaypointsNav2
       file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
-      points="5 4"
+      points="3 4"
       initial_pose_world="4.0 -6.3 180"/>
 
-    <AngleState angle="180"/>
+    <AngleState angle="270"/>
+
+    <Parallel success_count="1">
+
+      <MoveForward speed="0.8"
+                   accel="0.5"/>
+
+      <SlopeUp/>
+
+    </Parallel>
+
+    <Parallel success_count="1">
+
+      <MoveBack speed="0.8"
+                accel="0.5"/>
+
+      <SlopeDown/>
+
+    </Parallel>
+
+    <FollowWaypointsNav2
+      file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
+      points="6 1 4"
+      initial_pose_world="4.0 -6.3 180"/>
+
+    <AngleState angle="270"/>
+
+    <Parallel success_count="1">
+
+      <MoveForward speed="0.8"
+                   accel="0.5"/>
+
+      <SlopeUp/>
+
+    </Parallel>
+
+    <Parallel success_count="1">
+
+      <MoveBack speed="0.8"
+                accel="0.5"/>
+
+      <SlopeDown/>
+
+    </Parallel>
+
+    <FollowWaypointsNav2
+      file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
+      points="5 4"/>
+
+    <AngleState angle="270"/>
 
     <Parallel success_count="1">
 
@@ -86,10 +110,10 @@
 
           <FollowWaypointsNav2
               file="/home/kimuro/nav2_ws/src/my_robot_sim/config/waypoints.yaml"
-              points="6 1 2 3 4"
+              points="2 4"
               initial_pose_world="4.0 -6.3 180"/>
 
-          <AngleState angle="180"/>
+          <AngleState angle="270"/>
 
           <Parallel success_count="1">
 

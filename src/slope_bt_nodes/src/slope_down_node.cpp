@@ -21,7 +21,7 @@ SlopeDownNode::SlopeDownNode(
   odom_initialized_ = false;
 
   pitch_deg_ = 0.0;
-
+  roll_deg_ = 0.0;
   current_x_ = 0.0;
   current_y_ = 0.0;
 
@@ -81,6 +81,12 @@ void SlopeDownNode::imuCallback(
       std::asin(sinp)
       * 180.0 / M_PI;
   }
+  roll_deg_ =
+    std::atan2(
+      2.0 * (qw * qx + qy * qz),
+      1.0 - 2.0 * (qx * qx + qy * qy))
+    * 180.0 / M_PI;
+
 }
 
 void SlopeDownNode::odomCallback(
@@ -110,7 +116,7 @@ SlopeDownNode::onStart()
   odom_initialized_ = false;
 
   pitch_deg_ = 0.0;
-
+  roll_deg_ = 0.0;
   current_x_ = 0.0;
   current_y_ = 0.0;
 
@@ -143,7 +149,7 @@ SlopeDownNode::onRunning()
   {
     case State::WAIT_SLOPE:
 
-      if (pitch_deg_ < -5.0)
+      if (roll_deg_ < -5.0)
       {
         climb_start_dist_ =
           dist;
@@ -164,8 +170,8 @@ SlopeDownNode::onRunning()
         dist - climb_start_dist_;
 
       if (
-        pitch_deg_ > -2.0 &&
-        travel > 4.6 )
+        roll_deg_ > -2.0 &&
+        travel > 4.1 )
       {
         RCLCPP_INFO(
           node_->get_logger(),

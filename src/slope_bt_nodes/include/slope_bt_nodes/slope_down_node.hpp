@@ -55,7 +55,7 @@ private:
   bool odom_initialized_;
 
   double pitch_deg_;
-
+  double roll_deg_;
   double current_x_;
   double current_y_;
 

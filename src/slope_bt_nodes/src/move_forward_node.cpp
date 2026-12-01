@@ -61,7 +61,8 @@ MoveForwardNode::publishCmd(double vx)
 {
   geometry_msgs::msg::Twist msg;
 
-  msg.linear.x = vx;
+  msg.linear.x = 0.0;
+  msg.linear.y = -vx;
   msg.angular.z = 0.0;
 
   pub_->publish(msg);
